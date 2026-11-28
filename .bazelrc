@@ -1,0 +1,4 @@
+build --repo_env=CC=clang
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+test --test_output=errors

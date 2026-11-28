@@ -1,0 +1,17 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+cc_library(
+    name = "ttc",
+    srcs = ["ttc.cc"],
+    hdrs = ["ttc.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "ttc_test",
+    srcs = ["ttc_test.cc"],
+    deps = [
+        ":ttc",
+        "@googletest//:gtest_main",
+    ],
+)
