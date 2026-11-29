@@ -30,3 +30,16 @@ jobs:
         with:
           name: scenario-logs
           path: logs/
+
+      - name: Generate HTML report
+        if: always()
+        run: |
+          sudo apt-get install -y python3-matplotlib
+          python3 tools/report.py logs report
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeb-report
+          path: report/
