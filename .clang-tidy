@@ -1,0 +1,3 @@
+Checks: 'bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-exception-escape,performance-*,modernize-*,-modernize-use-trailing-return-type,-modernize-use-nodiscard,clang-analyzer-*'
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'src/.*'

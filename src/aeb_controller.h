@@ -1,8 +1,10 @@
 #pragma once
 
+#include <cstdint>
+
 namespace aeb {
 
-enum class AebState { kIdle, kWarning, kPartialBrake, kFullBrake };
+enum class AebState : std::uint8_t { kIdle, kWarning, kPartialBrake, kFullBrake };
 
 struct AebConfig {
   double warning_ttc_s = 2.6;

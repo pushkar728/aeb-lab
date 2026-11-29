@@ -18,6 +18,11 @@ jobs:
           sudo curl -L -o /usr/local/bin/bazel https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           sudo chmod +x /usr/local/bin/bazel
 
+      - name: Static analysis (clang-tidy)
+        run: |
+          sudo apt-get install -y clang-tidy
+          clang-tidy --quiet src/ttc.cc src/aeb_controller.cc src/simulator.cc src/scenario_runner.cc -- -std=c++17 -I.
+
       - name: Build and test everything
         run: bazel test //...
 
