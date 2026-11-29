@@ -1,4 +1,4 @@
-load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
 
 cc_library(
     name = "ttc",
@@ -30,4 +30,30 @@ cc_test(
         ":aeb_controller",
         "@googletest//:gtest_main",
     ],
+)
+
+cc_library(
+    name = "simulator",
+    srcs = ["simulator.cc"],
+    hdrs = ["simulator.h"],
+    deps = [
+        ":aeb_controller",
+        ":ttc",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "simulator_test",
+    srcs = ["simulator_test.cc"],
+    deps = [
+        ":simulator",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_binary(
+    name = "scenario_runner",
+    srcs = ["scenario_runner.cc"],
+    deps = [":simulator"],
 )

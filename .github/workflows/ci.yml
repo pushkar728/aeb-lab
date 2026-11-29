@@ -20,3 +20,13 @@ jobs:
 
       - name: Build and test everything
         run: bazel test //...
+
+      - name: Run AEB scenario suite
+        run: bazel run //src:scenario_runner -- "$PWD/logs"
+
+      - name: Upload scenario logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scenario-logs
+          path: logs/
