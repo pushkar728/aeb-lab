@@ -12,6 +12,7 @@ matplotlib.use("Agg")  # draw to files, no window needed
 import matplotlib.pyplot as plt
 
 COLUMNS = ["t", "ego_speed", "lead_speed", "gap", "ttc", "state", "brake_decel"]
+MIN_GAP_REQUIRED_M = 1.0
 
 
 def load(path):
@@ -30,6 +31,7 @@ def analyze(d):
     first_brake = next((t for t, s in zip(d["t"], d["state"]) if s >= 2), None)
     return {
         "collided": collided,
+        "failed": collided or min_gap < MIN_GAP_REQUIRED_M,
         "min_gap": max(min_gap, 0.0),
         "impact_kph": impact * 3.6,
         "first_brake_s": first_brake,
@@ -76,11 +78,11 @@ def main():
         d = load(csv_path)
         r = analyze(d)
         plot(name, d, out / f"{name}.png")
-        verdict = "FAIL" if r["collided"] else "PASS"
+        verdict = "FAIL" if r["failed"] else "PASS"
         fb = "-" if r["first_brake_s"] is None else f"{r['first_brake_s']:.2f}"
         print(f"{name:20} {verdict}  min_gap={r['min_gap']:.2f} m  "
               f"impact={r['impact_kph']:.1f} km/h  first_brake={fb} s")
-        css_class = "fail" if r["collided"] else "pass"
+        css_class = "fail" if r["failed"] else "pass"
         rows.append(
             f"<tr><td>{html.escape(name)}</td>"
             f"<td class='{css_class}'>{verdict}</td>"

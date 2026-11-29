@@ -47,7 +47,7 @@ int main(int argc, char** argv) {
   for (const auto& config : BuildScenarios()) {
     std::ofstream csv(out_dir / (config.name + ".csv"));
     const aeb::ScenarioResult r = aeb::RunScenario(config, &csv);
-    const bool passed = !r.collided;
+    const bool passed = !r.collided && r.min_gap_m >= config.required_min_gap_m;
     if (!passed) ++failures;
     std::cout << std::left << std::setw(20) << config.name << std::setw(8)
               << (passed ? "PASS" : "FAIL") << std::setw(12) << std::fixed

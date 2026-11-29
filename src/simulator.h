@@ -15,6 +15,7 @@ struct ScenarioConfig {
   double duration_s = 15.0;
   double dt_s = 0.01;
   bool aeb_enabled = true;
+  double required_min_gap_m = 1.0;  // pass criterion: stop at least this far away
 };
 
 struct ScenarioResult {

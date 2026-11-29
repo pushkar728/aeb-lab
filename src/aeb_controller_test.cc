@@ -49,3 +49,11 @@ TEST(AebControllerTest, ReleasesWhenTtcRecovers) {
   EXPECT_EQ(out.state, AebState::kIdle);
   EXPECT_DOUBLE_EQ(out.brake_decel_mps2, 0.0);
 }
+
+TEST(AebControllerTest, KeepsBrakingWhileStillClosingEvenIfTtcIsLarge) {
+  AebController aeb;
+  aeb.Update(0.8);                // full brake
+  auto out = aeb.Update(10.0);    // slow creep: TTC large but still finite
+  EXPECT_EQ(out.state, AebState::kFullBrake);
+  EXPECT_DOUBLE_EQ(out.brake_decel_mps2, 9.0);
+}

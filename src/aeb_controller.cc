@@ -1,5 +1,7 @@
 #include "src/aeb_controller.h"
 
+#include <cmath>
+
 namespace aeb {
 namespace {
 
@@ -32,9 +34,10 @@ AebController::AebController(AebConfig config) : config_(config) {}
 AebOutput AebController::Update(double ttc_s) {
   const AebState target = StateFromTtc(config_, ttc_s);
 
-  // Latch: once braking, never ease off until TTC clearly recovers.
-  const bool hold = IsBraking(state_) && ttc_s < config_.release_ttc_s &&
-                    target < state_;
+  // Latch: once braking, keep braking until the threat is gone, i.e. the ego
+  // car is no longer closing in on the target (TTC becomes infinite).
+  const bool threat_remains = std::isfinite(ttc_s);
+  const bool hold = IsBraking(state_) && threat_remains && target < state_;
   if (!hold) {
     state_ = target;
   }

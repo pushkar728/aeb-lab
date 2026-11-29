@@ -8,7 +8,6 @@ struct AebConfig {
   double warning_ttc_s = 2.6;
   double partial_brake_ttc_s = 1.6;
   double full_brake_ttc_s = 0.9;
-  double release_ttc_s = 4.0;
   double partial_decel_mps2 = 4.0;
   double full_decel_mps2 = 9.0;
 };
