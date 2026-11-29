@@ -2,3 +2,13 @@ build --repo_env=CC=clang
 build --cxxopt=-std=c++17
 build --host_cxxopt=-std=c++17
 test --test_output=errors
+
+# Sanitizer build: bazel test --config=asan //...
+build:asan --strip=never
+build:asan --copt=-fsanitize=address,undefined
+build:asan --copt=-fno-sanitize-recover=undefined
+build:asan --copt=-fno-omit-frame-pointer
+build:asan --copt=-O1
+build:asan --linkopt=-fsanitize=address,undefined
+build:asan --copt=-fno-sanitize=vptr
+build:asan --linkopt=-fno-sanitize=vptr

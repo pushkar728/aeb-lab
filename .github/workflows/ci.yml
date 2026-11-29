@@ -21,6 +21,9 @@ jobs:
       - name: Build and test everything
         run: bazel test //...
 
+      - name: Run tests with ASan and UBSan
+        run: bazel test --config=asan //...
+
       - name: Run AEB scenario suite
         run: bazel run //src:scenario_runner -- "$PWD/logs"
 
