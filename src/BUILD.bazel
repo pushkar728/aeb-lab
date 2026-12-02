@@ -38,6 +38,7 @@ cc_library(
     hdrs = ["simulator.h"],
     deps = [
         ":aeb_controller",
+        ":kalman_tracker",
         ":ttc",
     ],
     visibility = ["//visibility:public"],
@@ -56,4 +57,20 @@ cc_binary(
     name = "scenario_runner",
     srcs = ["scenario_runner.cc"],
     deps = [":simulator"],
+)
+
+cc_library(
+    name = "kalman_tracker",
+    srcs = ["kalman_tracker.cc"],
+    hdrs = ["kalman_tracker.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "kalman_tracker_test",
+    srcs = ["kalman_tracker_test.cc"],
+    deps = [
+        ":kalman_tracker",
+        "@googletest//:gtest_main",
+    ],
 )

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <iosfwd>
 #include <string>
 
@@ -15,6 +16,8 @@ struct ScenarioConfig {
   double duration_s = 15.0;
   double dt_s = 0.01;
   bool aeb_enabled = true;
+  double radar_noise_std_m = 0.5;  // synthetic radar range noise (0 = perfect)
+  std::uint32_t radar_seed = 42;   // fixed seed: runs are repeatable
   double required_min_gap_m = 1.0;  // pass criterion: stop at least this far away
 };
 
