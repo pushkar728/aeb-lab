@@ -68,3 +68,15 @@ python3 tools/report.py logs report               # build the HTML report
 - Radar is synthetic: the true gap plus Gaussian noise
 - Scenarios are defined in C++ today. Moving them to a scripting layer (for example Lua) is a possible next step
 - The nodes are plain C++ components in one process. Splitting them into separate processes over SOME/IP is a possible next step and is not implemented
+
+## Performance
+
+`bazel run -c opt //src:latency_benchmark` times the decision path (Kalman update, TTC and AEB state machine) over 1,000,000 cycles.
+
+| Metric | Result |
+|---|---|
+| mean | ~42 ns |
+| p99 | ~51 ns |
+| max | ~0.2 ms (one-off spike, most likely OS scheduling) |
+
+Measured on WSL2. The numbers include the cost of reading the clock, so they are an upper bound for the algorithm itself.

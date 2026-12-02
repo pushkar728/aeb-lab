@@ -21,7 +21,7 @@ jobs:
       - name: Static analysis (clang-tidy)
         run: |
           sudo apt-get install -y clang-tidy
-          clang-tidy --quiet src/ttc.cc src/aeb_controller.cc src/kalman_tracker.cc src/simulator.cc src/scenario_runner.cc -- -std=c++17 -I.
+          clang-tidy --quiet src/ttc.cc src/aeb_controller.cc src/kalman_tracker.cc src/simulator.cc src/scenario_runner.cc src/latency_benchmark.cc -- -std=c++17 -I.
 
       - name: Build and test everything
         run: bazel test //...

@@ -74,3 +74,13 @@ cc_test(
         "@googletest//:gtest_main",
     ],
 )
+
+cc_binary(
+    name = "latency_benchmark",
+    srcs = ["latency_benchmark.cc"],
+    deps = [
+        ":aeb_controller",
+        ":kalman_tracker",
+        ":ttc",
+    ],
+)
