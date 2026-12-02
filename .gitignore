@@ -2,3 +2,4 @@ bazel-*
 .cache/
 logs/
 report/
+coverage/

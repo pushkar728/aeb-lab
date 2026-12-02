@@ -80,3 +80,12 @@ python3 tools/report.py logs report               # build the HTML report
 | max | ~0.2 ms (one-off spike, most likely OS scheduling) |
 
 Measured on WSL2. The numbers include the cost of reading the clock, so they are an upper bound for the algorithm itself.
+
+## Code coverage
+
+`bazel coverage //...` (Clang + llvm-cov) measures line coverage of `src/`. Current result: **93.4%** (113 of 121 lines). CI fails the build if it drops below 80%.
+
+```bash
+bazel coverage //...
+tools/coverage_summary.sh
+```

@@ -12,3 +12,12 @@ build:asan --copt=-O1
 build:asan --linkopt=-fsanitize=address,undefined
 build:asan --copt=-fno-sanitize=vptr
 build:asan --linkopt=-fno-sanitize=vptr
+
+# Coverage: bazel coverage //...
+coverage --repo_env=BAZEL_USE_LLVM_NATIVE_COVERAGE=1
+coverage --repo_env=BAZEL_LLVM_COV=/usr/lib/llvm-18/bin/llvm-cov
+coverage --repo_env=BAZEL_LLVM_PROFDATA=/usr/lib/llvm-18/bin/llvm-profdata
+coverage --repo_env=GCOV=/usr/lib/llvm-18/bin/llvm-profdata
+coverage --combined_report=lcov
+coverage --experimental_generate_llvm_lcov
+coverage --instrumentation_filter=^//src[:/]

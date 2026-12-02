@@ -29,6 +29,21 @@ jobs:
       - name: Run tests with ASan and UBSan
         run: bazel test --config=asan //...
 
+      - name: Code coverage (fails below 80%)
+        run: |
+          sudo apt-get install -y llvm-18
+          bazel coverage //...
+          mkdir -p coverage
+          cp bazel-out/_coverage/_coverage_report.dat coverage/lcov.info
+          tools/coverage_summary.sh
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+
       - name: Run AEB scenario suite
         run: bazel run //src:scenario_runner -- "$PWD/logs"
 
